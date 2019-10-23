@@ -55,15 +55,18 @@ SDS_TYPE_64
  
 sdshdr8的数据结构如下 
 ```
- struct __attribute__((__packed__))sdshdr8 {￼         uint8_t len;  /＊ 已使用长度，用1字节存储 ＊/￼          
-uint8_t alloc;  /＊ 总长度，用1字节存储＊/￼         
-unsigned char flags;  /＊ 低3位存储类型，高5位预留 ＊/￼          
-char buf[]; /＊柔性数组，存放实际内容＊/￼      };￼
+ struct __attribute__((__packed__))sdshdr8 {  
+       uint8_t len;  /＊ 已使用长度，用1字节存储 ＊/￼   
+       uint8_t alloc;  /＊ 总长度，用1字节存储＊/￼  
+       unsigned char flags;  /＊ 低3位存储类型，高5位预留 ＊/￼          
+       char buf[]; /＊柔性数组，存放实际内容＊/￼    
+};￼
+
+```
 
 通过flags标记区分短字符串、长字符串、更长字符串  
 这里引入柔性数组是为了方便扩容和二进制安全。
 
-```
 
 
 ### 整数集合intset.c
