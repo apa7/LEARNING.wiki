@@ -14,7 +14,7 @@ Redis数据类型简介：http://redis.io/topics/data-types-intro
 Redis命令的完整列表：http://redis.io/commands  
 Redis官方文档中还有更多内容：http://redis.io/documentation  
 
-[toc]
+[TOC]
 ## 数据结构
 
 ## 数据类型底层实现
