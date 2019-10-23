@@ -16,6 +16,53 @@ Redis官方文档中还有更多内容：http://redis.io/documentation
 
 [TOC]
 ## 数据结构
+### 动态字符串sds.c
+通过sdsnewlen函数创建sds
+```
+/**
+* init  初始字符串内容
+* initlen 初始长度
+* 创建示例：mystring = sdsnewlen("abc",3);
+*/
+sds sdsnewlen(const void *init, size_t initlen) {
+...
+}
+```
+函数中 通过sdsReqType(initlen)  字符串长度选择类型
+```
+static inline char sdsReqType(size_t string_size) {
+    if (string_size < 1<<5)
+        return SDS_TYPE_5;
+    if (string_size < 1<<8)
+        return SDS_TYPE_8;
+    if (string_size < 1<<16)
+        return SDS_TYPE_16;
+#if (LONG_MAX == LLONG_MAX)
+    if (string_size < 1ll<<32)
+        return SDS_TYPE_32;
+    return SDS_TYPE_64;
+#else
+    return SDS_TYPE_32;
+#endif
+}
+```
+类型定义的有：
+SDS_TYPE_5  
+SDS_TYPE_8  
+SDS_TYPE_16  
+SDS_TYPE_32  
+SDS_TYPE_64
+  
+ 
+
+
+### 整数集合intset.c
+### 压缩列表ziplist.c
+### 快速链表quicklist.c
+### 字典dict.c
+### Streams的底层实现
+* listpack.c
+* rax.c
 
 ## 数据类型底层实现
 
